@@ -24,3 +24,10 @@ export async function getProductById(id: number): Promise<Product | undefined> {
   if (!res.ok) throw new Error('Failed to fetch product');
   return res.json() as Promise<Product>;
 }
+
+export async function getTitle(): Promise<string> {
+  const res = await fetch(`${API_BASE}/api/title`);
+  if (!res.ok) throw new Error('Failed to fetch title');
+  const data = (await res.json()) as { title: string };
+  return data.title;
+}
